@@ -1,0 +1,11 @@
+Control_ID,Control_Name,NIST_CSF_2.0,ISO_27001_2022,CIS_AWS_Area,Priority,Owner,Test_Method,Frequency
+CCM-001,Root account MFA enabled,PR.AA,A.8.5,IAM,Critical,Cloud Security Lead,IAM account summary API,Daily
+CCM-002,MFA enabled for all IAM console users,PR.AA,A.8.5,IAM,Critical,Cloud Security Lead,IAM credential report,Daily
+CCM-003,No publicly accessible S3 buckets,PR.DS,A.8.3,Storage,Critical,Cloud Platform Owner,S3 public access block + bucket ACL/policy status,Daily
+CCM-004,CloudTrail enabled in all regions,DE.CM,A.8.15,Logging,Critical,Security Operations,CloudTrail describe_trails + get_trail_status,Daily
+CCM-005,No security groups open to 0.0.0.0/0 on SSH/RDP,PR.IR,A.8.20,Networking,High,Network Owner,EC2 describe_security_groups,Daily
+CCM-006,IAM access keys rotated within 90 days,PR.AA,A.5.17,IAM,High,Cloud Security Lead,IAM credential report,Daily
+CCM-007,EBS volumes encrypted,PR.DS,A.8.24,Storage,High,Cloud Platform Owner,EC2 describe_volumes,Daily
+CCM-008,Password policy meets standard,PR.AA,A.5.17,IAM,Medium,Cloud Security Lead,IAM get_account_password_policy,Daily
+CCM-009,No IAM users inactive for 90+ days,PR.AA,A.5.18,IAM,Medium,Cloud Security Lead,IAM credential report,Daily
+CCM-010,S3 buckets have versioning and encryption,PR.DS,A.8.13,Storage,Medium,Cloud Platform Owner,S3 get_bucket_versioning + get_bucket_encryption,Daily
