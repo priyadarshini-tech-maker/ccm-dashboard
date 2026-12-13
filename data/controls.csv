@@ -1,11 +1,11 @@
-Control_ID,Control_Name,NIST_CSF_2.0,ISO_27001_2022,CIS_AWS_Area,Priority,Owner,Test_Method,Frequency
-CCM-001,Root account MFA enabled,PR.AA,A.8.5,IAM,Critical,Cloud Security Lead,IAM account summary API,Daily
-CCM-002,MFA enabled for all IAM console users,PR.AA,A.8.5,IAM,Critical,Cloud Security Lead,IAM credential report,Daily
-CCM-003,No publicly accessible S3 buckets,PR.DS,A.8.3,Storage,Critical,Cloud Platform Owner,S3 public access block + bucket ACL/policy status,Daily
-CCM-004,CloudTrail enabled in all regions,DE.CM,A.8.15,Logging,Critical,Security Operations,CloudTrail describe_trails + get_trail_status,Daily
-CCM-005,No security groups open to 0.0.0.0/0 on SSH/RDP,PR.IR,A.8.20,Networking,High,Network Owner,EC2 describe_security_groups,Daily
-CCM-006,IAM access keys rotated within 90 days,PR.AA,A.5.17,IAM,High,Cloud Security Lead,IAM credential report,Daily
-CCM-007,EBS volumes encrypted,PR.DS,A.8.24,Storage,High,Cloud Platform Owner,EC2 describe_volumes,Daily
-CCM-008,Password policy meets standard,PR.AA,A.5.17,IAM,Medium,Cloud Security Lead,IAM get_account_password_policy,Daily
-CCM-009,No IAM users inactive for 90+ days,PR.AA,A.5.18,IAM,Medium,Cloud Security Lead,IAM credential report,Daily
-CCM-010,S3 buckets have versioning and encryption,PR.DS,A.8.13,Storage,Medium,Cloud Platform Owner,S3 get_bucket_versioning + get_bucket_encryption,Daily
+Control_ID,Control_Name,NIST_CSF_2.0,ISO_27001_2022,CIS_Controls_v8,Priority,Owner,Test_Method,Frequency
+CCM-001,Two-factor authentication enabled on the account,PR.AA,A.8.5,6.5,Critical,Account Owner,GET /user (two_factor_authentication),Daily
+CCM-002,Default branch is protected,PR.PS,A.8.32,16.1,Critical,Repo Admin,GET branch protection and rulesets,Daily
+CCM-003,Pull request reviews required before merge,PR.PS,A.8.32,16.1,Critical,Repo Admin,Branch protection: required_pull_request_reviews,Daily
+CCM-004,Secret scanning enabled,PR.DS,A.8.12,16.12,Critical,Security Lead,GET repo: security_and_analysis.secret_scanning,Daily
+CCM-005,Push protection for secrets enabled,PR.DS,A.8.12,16.12,High,Security Lead,GET repo: secret_scanning_push_protection,Daily
+CCM-006,Dependabot alerts enabled,ID.RA,A.8.8,16.5,High,Security Lead,GET /vulnerability-alerts,Daily
+CCM-007,No open critical or high Dependabot alerts,ID.RA,A.8.8,7.7,High,Engineering Lead,GET /dependabot/alerts?state=open,Daily
+CCM-008,Workflow token is read-only by default,PR.AA,A.5.15,6.8,Medium,Repo Admin,GET /actions/permissions/workflow,Daily
+CCM-009,SECURITY.md policy file present,ID.RA,A.6.8,17.3,Medium,Security Lead,GET /contents/SECURITY.md,Daily
+CCM-010,CODEOWNERS file present,GV.RR,A.5.2,16.1,Medium,Engineering Lead,GET /contents/CODEOWNERS,Daily
