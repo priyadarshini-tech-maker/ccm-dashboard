@@ -1,3 +1,5 @@
+import json
+import os
 import sys
 from datetime import date, timedelta
 
@@ -30,7 +32,11 @@ def cell(row, i):
     return row[i] if i < len(row) else ""
 
 
-creds = Credentials.from_service_account_file(SHEETS_KEY_FILE, scopes=SCOPES)
+if os.environ.get("GOOGLE_SHEETS_KEY_JSON"):
+    creds = Credentials.from_service_account_info(
+        json.loads(os.environ["GOOGLE_SHEETS_KEY_JSON"]), scopes=SCOPES)
+else:
+    creds = Credentials.from_service_account_file(SHEETS_KEY_FILE, scopes=SCOPES)
 client = gspread.authorize(creds)
 try:
     sheet = client.open_by_url(SHEET_URL)

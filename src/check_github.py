@@ -1,3 +1,5 @@
+import json
+import os
 from datetime import date
 from pathlib import Path
 
@@ -16,8 +18,10 @@ SCOPES = ["https://www.googleapis.com/auth/spreadsheets"]
 # Set to False if two-factor authentication is NOT enabled on your account.
 MANUAL_2FA_CONFIRMED = True
 
+token = os.environ.get("GH_AUDIT_TOKEN", "").strip()
 try:
-    token = Path(GITHUB_TOKEN_FILE).read_text(encoding="utf-8-sig").strip()
+    if not token:
+        token = Path(GITHUB_TOKEN_FILE).read_text(encoding="utf-8-sig").strip()
 except FileNotFoundError:
     print("ERROR: Token file not found:", GITHUB_TOKEN_FILE)
     print("Run: dir D:\\secrets   and check the exact file name.")
@@ -147,7 +151,11 @@ for cid in sorted(results):
     print(f"{cid}  {results[cid][0]:4}  {results[cid][1]}")
 
 # ---- Write results to the Google Sheet ----
-creds = Credentials.from_service_account_file(SHEETS_KEY_FILE, scopes=SCOPES)
+if os.environ.get("GOOGLE_SHEETS_KEY_JSON"):
+    creds = Credentials.from_service_account_info(
+        json.loads(os.environ["GOOGLE_SHEETS_KEY_JSON"]), scopes=SCOPES)
+else:
+    creds = Credentials.from_service_account_file(SHEETS_KEY_FILE, scopes=SCOPES)
 client = gspread.authorize(creds)
 try:
     ws = client.open_by_url(SHEET_URL).worksheet("Status Dashboard")

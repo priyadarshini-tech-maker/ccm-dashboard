@@ -1,4 +1,5 @@
 import json
+import os
 import re
 from datetime import date
 from pathlib import Path
@@ -17,8 +18,10 @@ MODEL_OVERRIDE = ""  # leave empty: a current Flash model is picked automaticall
 
 today_iso = date.today().isoformat()
 
+gkey = os.environ.get("GEMINI_API_KEY", "").strip()
 try:
-    gkey = Path(GEMINI_KEY_FILE).read_text(encoding="utf-8-sig").strip()
+    if not gkey:
+        gkey = Path(GEMINI_KEY_FILE).read_text(encoding="utf-8-sig").strip()
 except FileNotFoundError:
     print("ERROR: Gemini key file not found:", GEMINI_KEY_FILE)
     raise SystemExit(1)
@@ -72,7 +75,11 @@ def ask(model, prompt):
         return json.loads(m.group(0))
 
 
-creds = Credentials.from_service_account_file(SHEETS_KEY_FILE, scopes=SCOPES)
+if os.environ.get("GOOGLE_SHEETS_KEY_JSON"):
+    creds = Credentials.from_service_account_info(
+        json.loads(os.environ["GOOGLE_SHEETS_KEY_JSON"]), scopes=SCOPES)
+else:
+    creds = Credentials.from_service_account_file(SHEETS_KEY_FILE, scopes=SCOPES)
 client = gspread.authorize(creds)
 try:
     sheet = client.open_by_url(SHEET_URL)
