@@ -25,17 +25,16 @@ An automated GRC project. Every day it checks 10 security controls on a GitHub r
 
 | ID | Control | NIST CSF 2.0 | ISO 27001:2022 | CIS v8 | Priority |
 |---|---|---|---|---|---|
-| CCM-001 | Two-factor authentication enabled | PR.AA | A.8.5 | 6.5 | Critical |
-| CCM-002 | Default branch is protected | PR.PS | A.8.32 | 16.1 | Critical |
-| CCM-003 | Pull request reviews required | PR.PS | A.8.32 | 16.1 | Critical |
-| CCM-004 | Secret scanning enabled | PR.DS | A.8.12 | 16.12 | Critical |
-| CCM-005 | Push protection for secrets enabled | PR.DS | A.8.12 | 16.12 | High |
-| CCM-006 | Dependabot alerts enabled | ID.RA | A.8.8 | 16.5 | High |
-| CCM-007 | No open critical or high Dependabot alerts | ID.RA | A.8.8 | 7.7 | High |
-| CCM-008 | Workflow token is read-only by default | PR.AA | A.5.15 | 6.8 | Medium |
-| CCM-009 | SECURITY.md present | ID.RA | A.6.8 | 17.3 | Medium |
-| CCM-010 | CODEOWNERS present | GV.RR | A.5.2 | 16.1 | Medium |
-
+| CCM-001 | Two-factor authentication enabled | PR.AA-03 | A.8.5 | 6.5 | Critical |
+| CCM-002 | Default branch is protected | PR.PS-06 | A.8.32 | 16.1 | Critical |
+| CCM-003 | Pull request reviews required | PR.PS-06 | A.8.25 | 16.1 | Critical |
+| CCM-004 | Secret scanning enabled | PR.DS-01 | A.8.12 | 16.12 | Critical |
+| CCM-005 | Push protection for secrets enabled | PR.DS-01 | A.8.12 | 16.12 | High |
+| CCM-006 | Dependabot alerts enabled | ID.RA-01 | A.8.8 | 16.5 | High |
+| CCM-007 | No open critical or high Dependabot alerts | PR.PS-02 | A.8.8 | 7.7 | High |
+| CCM-008 | Workflow token is read-only by default | PR.AA-05 | A.5.15 | 6.8 | Medium |
+| CCM-009 | SECURITY.md present | ID.RA-08 | A.8.8 | 16.2 | Medium |
+| CCM-010 | CODEOWNERS present | GV.RR-02 | A.5.2 | 16.1 | Medium |
 ## Rules
 
 - **Green:** control passes

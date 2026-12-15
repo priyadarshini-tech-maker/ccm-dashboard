@@ -25,6 +25,21 @@ CONTROLS = [
     ["CCM-010", "CODEOWNERS file present", "GV.RR", "A.5.2", "16.1", "Medium", "Engineering Lead", "GET /contents/CODEOWNERS", "Daily"],
 ]
 
+MAPPING = {
+    "CCM-001": ('PR.AA-03', 'A.8.5', '6.5'),
+    "CCM-002": ('PR.PS-06', 'A.8.32', '16.1'),
+    "CCM-003": ('PR.PS-06', 'A.8.25', '16.1'),
+    "CCM-004": ('PR.DS-01', 'A.8.12', '16.12'),
+    "CCM-005": ('PR.DS-01', 'A.8.12', '16.12'),
+    "CCM-006": ('ID.RA-01', 'A.8.8', '16.5'),
+    "CCM-007": ('PR.PS-02', 'A.8.8', '7.7'),
+    "CCM-008": ('PR.AA-05', 'A.5.15', '6.8'),
+    "CCM-009": ('ID.RA-08', 'A.8.8', '16.2'),
+    "CCM-010": ('GV.RR-02', 'A.5.2', '16.1'),
+}
+for _row in CONTROLS:
+    _row[2], _row[3], _row[4] = MAPPING[_row[0]]
+
 # 1) Save the inventory in the project folder (this goes to GitHub)
 csv_path = Path(__file__).resolve().parent.parent / "data" / "controls.csv"
 with open(csv_path, "w", newline="", encoding="utf-8") as f:

@@ -1,11 +1,11 @@
 Control_ID,Control_Name,NIST_CSF_2.0,ISO_27001_2022,CIS_Controls_v8,Priority,Owner,Test_Method,Frequency
-CCM-001,Two-factor authentication enabled on the account,PR.AA,A.8.5,6.5,Critical,Account Owner,GET /user (two_factor_authentication),Daily
-CCM-002,Default branch is protected,PR.PS,A.8.32,16.1,Critical,Repo Admin,GET branch protection and rulesets,Daily
-CCM-003,Pull request reviews required before merge,PR.PS,A.8.32,16.1,Critical,Repo Admin,Branch protection: required_pull_request_reviews,Daily
-CCM-004,Secret scanning enabled,PR.DS,A.8.12,16.12,Critical,Security Lead,GET repo: security_and_analysis.secret_scanning,Daily
-CCM-005,Push protection for secrets enabled,PR.DS,A.8.12,16.12,High,Security Lead,GET repo: secret_scanning_push_protection,Daily
-CCM-006,Dependabot alerts enabled,ID.RA,A.8.8,16.5,High,Security Lead,GET /vulnerability-alerts,Daily
-CCM-007,No open critical or high Dependabot alerts,ID.RA,A.8.8,7.7,High,Engineering Lead,GET /dependabot/alerts?state=open,Daily
-CCM-008,Workflow token is read-only by default,PR.AA,A.5.15,6.8,Medium,Repo Admin,GET /actions/permissions/workflow,Daily
-CCM-009,SECURITY.md policy file present,ID.RA,A.6.8,17.3,Medium,Security Lead,GET /contents/SECURITY.md,Daily
-CCM-010,CODEOWNERS file present,GV.RR,A.5.2,16.1,Medium,Engineering Lead,GET /contents/CODEOWNERS,Daily
+CCM-001,Two-factor authentication enabled on the account,PR.AA-03,A.8.5,6.5,Critical,Account Owner,GET /user (two_factor_authentication),Daily
+CCM-002,Default branch is protected,PR.PS-06,A.8.32,16.1,Critical,Repo Admin,GET branch protection and rulesets,Daily
+CCM-003,Pull request reviews required before merge,PR.PS-06,A.8.25,16.1,Critical,Repo Admin,Branch protection: required_pull_request_reviews,Daily
+CCM-004,Secret scanning enabled,PR.DS-01,A.8.12,16.12,Critical,Security Lead,GET repo: security_and_analysis.secret_scanning,Daily
+CCM-005,Push protection for secrets enabled,PR.DS-01,A.8.12,16.12,High,Security Lead,GET repo: secret_scanning_push_protection,Daily
+CCM-006,Dependabot alerts enabled,ID.RA-01,A.8.8,16.5,High,Security Lead,GET /vulnerability-alerts,Daily
+CCM-007,No open critical or high Dependabot alerts,PR.PS-02,A.8.8,7.7,High,Engineering Lead,GET /dependabot/alerts?state=open,Daily
+CCM-008,Workflow token is read-only by default,PR.AA-05,A.5.15,6.8,Medium,Repo Admin,GET /actions/permissions/workflow,Daily
+CCM-009,SECURITY.md policy file present,ID.RA-08,A.8.8,16.2,Medium,Security Lead,GET /contents/SECURITY.md,Daily
+CCM-010,CODEOWNERS file present,GV.RR-02,A.5.2,16.1,Medium,Engineering Lead,GET /contents/CODEOWNERS,Daily
