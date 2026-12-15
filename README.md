@@ -2,7 +2,7 @@
 
 An automated GRC project. Every day it checks 10 security controls on a GitHub repository, scores them Green / Yellow / Red, tracks how long each failure stays open, and uses AI to explain the risk and the fix in plain English. It runs unattended on GitHub Actions.
 
-**Live dashboard (view only):** PASTE_SHEET_LINK_HERE
+**Live dashboard (view only):** https://docs.google.com/spreadsheets/d/1es6fx93tDcFX6OJ6Xofj-ZHAqhc4WgajDKb3xb0D56g/edit?usp=sharing
 
 ## What it does
 
