@@ -66,3 +66,4 @@ Python, GitHub REST API, Google Sheets API, Gemini API, GitHub Actions.
 - `data/controls.csv` control inventory
 - `docs/` scope and the dashboard design workbook
 - `.github/workflows/daily-ccm.yml` daily automation
+- `src/create_risk_register.py` builds the Risk Register tab (risk rating, treatment and exceptions)
